@@ -1,7 +1,7 @@
 # Kovalent Homebrew Tap
 
 <div align="center">
-  <img src="assets/logo-multicolor.svg" alt="Kovalent Logo" width="128">
+  <img src="https://kovalentai.com/logo-multicolor.png" alt="Kovalent Logo" width="128">
   <br />
   <strong>Homebrew formulae for Kovalent's command-line tools</strong>
   <br />

@@ -50,7 +50,7 @@ bashcov --skip-uncovered --bash-path "${bash_path}" --root "${root}" -- \
 # false and on null alike, so testing "at or above the floor" also catches a
 # report that no longer carries the figure.
 if ! jq -e --argjson floor "${FLOOR}" '.total.lines.percent >= $floor' \
-   "${root}/coverage/coverage.json" >/dev/null
+  "${root}/coverage/coverage.json" >/dev/null
 then
   percent="$(jq '.total.lines.percent' "${root}/coverage/coverage.json")"
   printf 'Line coverage %s is below the floor of %s%%.\n' "${percent}" "${FLOOR}" >&2
@@ -65,7 +65,7 @@ for script in "${root}"/scripts/*.sh
 do
   shipped="${script#"${root}/"}"
   if ! jq -e --arg f "${shipped}" '.coverage | has($f)' \
-     "${root}/coverage/coverage.json" >/dev/null
+    "${root}/coverage/coverage.json" >/dev/null
   then
     printf '%s runs in no test: it is absent from the coverage report.\n' \
       "${shipped}" >&2

@@ -36,17 +36,20 @@ done
 pass=0
 fail=0
 
-ok() {
+ok()
+{
   printf 'ok   %s\n' "$1"
   pass=$((pass + 1))
 }
 
-bad() {
+bad()
+{
   printf 'FAIL %s\n       %s\n' "$1" "$2"
   fail=$((fail + 1))
 }
 
-eq() {
+eq()
+{
   if [[ "$2" == "$3" ]]
   then
     ok "$1"
@@ -55,7 +58,8 @@ eq() {
   fi
 }
 
-has() {
+has()
+{
   if [[ "$3" == *"$2"* ]]
   then
     ok "$1"
@@ -64,7 +68,8 @@ has() {
   fi
 }
 
-lacks() {
+lacks()
+{
   if [[ "$3" != *"$2"* ]]
   then
     ok "$1"
@@ -79,7 +84,8 @@ sha_of() { shasum -a 256 "$1" | awk '{print $1}'; }
 fetched() { awk '{print $NF}' "${LOG}"; }
 
 # A fresh world. Call before each case.
-world() {
+world()
+{
   # Templated rather than a bare -d: BSD mktemp ignores TMPDIR without one, and
   # a sandboxed run only has somewhere to write if TMPDIR is honoured.
   work="$(mktemp -d "${TMPDIR:-/tmp}/render-formula.XXXXXX")" || exit 1
@@ -103,7 +109,8 @@ world() {
 with_sha256sum() { ln -sf "${TESTS}/fake-sha256sum" "${BIN}/sha256sum"; }
 
 # Publish a version: latest-version, the four binaries and their sidecars.
-publish() {
+publish()
+{
   printf '%s\n' "$1" >"${WWW}/latest-version"
   mkdir -p "${WWW}/v$1"
   for platform in "${PLATFORMS[@]}"
@@ -115,7 +122,8 @@ publish() {
 
 # A fixture formula pinning a version, with the checksums the bucket serves for
 # it, or a stand-in when that version was never published.
-pin() {
+pin()
+{
   {
     printf 'class Knaix < Formula\n  version "%s"\n' "$1"
     for platform in "${PLATFORMS[@]}"
@@ -133,7 +141,8 @@ pin() {
 }
 
 # Run the script in this world. Sets ${stdout}, ${stderr} and ${status}.
-render() {
+render()
+{
   stdout="$(
     PATH="${BIN}" \
       KNAIX_RELEASES_URL="${HOST}" \
@@ -148,7 +157,8 @@ render() {
 }
 
 trash=()
-cleanup() {
+cleanup()
+{
   for dir in ${trash+"${trash[@]}"}
   do
     rm -rf "${dir}"

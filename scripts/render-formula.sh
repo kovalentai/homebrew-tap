@@ -61,18 +61,21 @@ note() { printf '%s\n' "$*" >&2; }
 # downloading instead. Succeeding unconditionally is also what lets the callers
 # assign from them on a plain line: reading one inside a condition would suspend
 # set -e for it and mask a genuine read failure as an empty answer.
-pinned_sha_for() {
+pinned_sha_for()
+{
   awk -v want="knaix-$1\"" '
     index($0, want) { found = 1; next }
     found && $1 == "sha256" { gsub(/"/, "", $2); print $2; exit }
   ' "${formula}" 2>/dev/null || true
 }
 
-pinned_version() {
+pinned_version()
+{
   sed -n 's/^  version "\(.*\)"$/\1/p' "${formula}" 2>/dev/null || true
 }
 
-sha256_of() {
+sha256_of()
+{
   if command -v sha256sum >/dev/null 2>&1
   then
     sha256sum "$1" | awk '{print $1}'
@@ -125,6 +128,7 @@ trap 'rm -rf "$work"' EXIT INT TERM
 pinned=""
 if [[ -z "${1:-}" && -z "${FORCE_VERIFY}" ]]
 then
+  # shellcheck disable=SC2311  # macOS ships Bash 3.2 without inherit_errexit; pinned_version handles failures via || true
   pinned="$(pinned_version)"
 fi
 
@@ -134,6 +138,7 @@ then
   reuse_pinned="yes"
   for platform in "${PLATFORMS[@]}"
   do
+    # shellcheck disable=SC2311  # macOS ships Bash 3.2 without inherit_errexit; pinned_sha_for handles failures via || true
     sha="$(pinned_sha_for "${platform}")"
     # A formula missing a checksum is not one to copy from.
     if [[ ! "${sha}" =~ ^[0-9a-f]{64}$ ]]
@@ -150,7 +155,7 @@ then
     # almost no cost. Any doubt falls through to the full download-and-verify
     # path below, which is the one that decides.
     if ! curl -fsSL -A "${UA}" -o "${work}/${platform}.pinned.sha256" \
-       "${RELEASES}/v${version}/knaix-${platform}.sha256"
+      "${RELEASES}/v${version}/knaix-${platform}.sha256"
     then
       note "Could not read the published sidecar for knaix-${platform}; re-verifying from the bucket."
       reuse_pinned=""
@@ -195,6 +200,7 @@ do
   fi
 
   expected="$(tr -d '[:space:]' <"${work}/${platform}.sha256")"
+  # shellcheck disable=SC2311  # macOS ships Bash 3.2 without inherit_errexit; mismatch against expected sidecar fails closed below
   actual="$(sha256_of "${work}/${platform}")"
 
   # Recomputed from the bytes rather than copied from the sidecar. Trusting the

@@ -3,7 +3,7 @@
 class Knaix < Formula
   desc "Command-line client for Kovalent: private AI nodes with cited answers"
   homepage "https://knaix.com"
-  version "0.11.0"
+  version "0.12.0"
   license "Apache-2.0"
 
   # No livecheck block. It cannot pass brew style here: with no top-level url,
@@ -14,23 +14,23 @@ class Knaix < Formula
 
   on_macos do
     on_arm do
-      url "https://releases.knaix.com/v0.11.0/knaix-darwin-arm64"
-      sha256 "8ad4d08b48f460217d94fd125b0a786c6728ae3a4afbac47df6b0d80fcb5ba4e"
+      url "https://releases.knaix.com/v0.12.0/knaix-darwin-arm64"
+      sha256 "3d8314e3dfa15264c2f7e59fc21c089cdeadfa93bcbb72e00a5c4b8238dff308"
     end
     on_intel do
-      url "https://releases.knaix.com/v0.11.0/knaix-darwin-x86_64"
-      sha256 "afe8c199b93e763acf72f6eaa4dca439823046df4630dcd7665a2491a5e9c12f"
+      url "https://releases.knaix.com/v0.12.0/knaix-darwin-x86_64"
+      sha256 "ddc220b12a840304c27bcc08243a34ba2bda15dae77d737a4087028156c30ddf"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://releases.knaix.com/v0.11.0/knaix-linux-arm64"
-      sha256 "20e70abee9fe5573d3cf3d57c11a63b8b3c73fa4ca5956b7b568a5f373fcd12c"
+      url "https://releases.knaix.com/v0.12.0/knaix-linux-arm64"
+      sha256 "86287ddefa0caf285b5b5b622ddc402770cbfcdc0fc0e3379b615dfb995c6887"
     end
     on_intel do
-      url "https://releases.knaix.com/v0.11.0/knaix-linux-x86_64"
-      sha256 "259d8a7e14221a4f2a7854199fd0a49f1b86071b191b3d596cd2b8d58d17aeee"
+      url "https://releases.knaix.com/v0.12.0/knaix-linux-x86_64"
+      sha256 "816886a838172b827bcce546f232981b76b7d3e8bd4a26b32d5ba8f570f6fa1c"
     end
   end
 
